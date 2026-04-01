@@ -1,0 +1,140 @@
+Крок 0: Підготовка
+Відкрийте сайт CodePen.io. Ви побачите три вікна для коду: HTML, CSS та JS.
+
+
+Крок 1: HTML (Будуємо каркас) 🧱
+HTML відповідає за те, ЩО буде на сторінці.
+
+Завдання: Напиши цей код у вікно HTML. Замість "Твоє Ім'я" напиши ім'я свого героя.
+
+<div class="card">
+  <h1>Капітан Код</h1>
+  <img src="https://api.dicebear.com/7.x/bottts/svg?seed=SuperHero&backgroundColor=b6e3f4" alt="Hero">
+  <p>Моя суперсила: Створення світів за допомогою клавіатури!</p>
+  <button id="magic-btn">Активувати силу!</button>
+</div>
+
+Що сталось? На екрані з'явився текст, картинка і кнопка. Але вони виглядають дуже просто.
+
+
+Крок 2: CSS (Додаємо стиль) 🎨
+CSS відповідає за те, як усе ВИГЛЯДАЄ.
+
+Завдання ЛЕГКЕ: Зміни колір фону всієї сторінки. Додай це у вікно CSS:
+
+body {
+  background-color: #1a1a2e; /* Темно-синій колір */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+Завдання СЕРЕДНЄ: Зробимо картку красивою. Додай нижче:
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  width: 300px;
+}
+
+img {
+  width: 150px;
+  border-radius: 50%; /* Робимо фото круглим */
+  border: 5px solid #e94560;
+}
+
+Завдання СКЛАДНЕ (Ефекти): Додай анімацію. Коли ти наводиш на картку, вона має «оживати»:
+
+CSS
+.card:hover {
+  transform: translateY(-10px); /* Картка підстрибує */
+  transition: 0.3s;
+}
+
+Наведіть курсор мищі на аватар! Що змінилося?
+
+
+Крок 3: JavaScript (Додаємо магію) ✨
+JS відповідає за те, як сторінка РЕАГУЄ на твої дії.
+
+Завдання: Напиши код, який змусить кнопку працювати. Додай це у вікно JS:
+
+const btn = document.getElementById('magic-btn');
+
+btn.addEventListener('click', function() {
+  const randomColor = Math.floor(Math.random()*16777215).toString(16);
+  document.body.style.backgroundColor = "#" + randomColor;
+  
+  alert("СУПЕРСИЛА АКТИВОВАНА! 🚀");
+});
+
+
+
+🏆 Челендж для тих, хто впорався швидше:
+CSS: Спробуй змінити колір кнопки (background-color) та колір тексту на ній.
+
+HTML: Знайди в Google картинку іншого героя, скопіюй адресу зображення та встав її замість посилання в тегу <img>.
+
+JS: Спробуй змінити текст повідомлення в alert на щось своє.
+
+СУПЕРЧЕЛЕНДЖ!!!
+
+🏆 Челендж №1: «Зміна вигляду кнопки» (CSS)
+Складність: ⭐ (Легко)
+Завдання: Кнопка «Активувати силу» зараз виглядає стандартно. Зроби її справжньою кнопкою супергероя.
+
+Що зробити: Додай у CSS властивості для button:
+
+Зміни background-color на яскравий колір (наприклад, gold або crimson).
+Додай border: none; та padding: 15px 30px; (щоб кнопка стала великою).
+Зміни колір тексту color: white; та зроби його жирним font-weight: bold;.
+Бонус: Додай cursor: pointer;, щоб при наведенні стрілочка перетворювалася на "руку".
+
+
+🏆 Челендж №2: «Нічний та денний режим» (JS)
+Складність: ⭐⭐ (Середньо)
+Завдання: Створити перемикач теми.
+
+Що зробити: Додай у HTML нову кнопку: <button onclick="darkTheme()">Нічний режим</button>.
+
+У вікні JS напиши нову функцію:
+
+function darkTheme() {
+  document.body.style.backgroundColor = "#222"; // Темний фон
+  document.querySelector('.card').style.background = "#444"; // Темна картка
+  document.querySelector('.card').style.color = "white"; // Білий текст
+}
+
+
+🏆 Челендж №3: «Лічильник сили» (JS + HTML)
+Складність: ⭐⭐⭐ (Складно)
+Завдання: Додати лічильник, який рахує, скільки разів натиснули на кнопку.
+
+Що зробити:
+
+У HTML всередині картки додай: <p>Рівень енергії: <span id="score">0</span></p>.
+У JS на самому початку створи змінну: let energy = 0;.
+У функцію натискання кнопки (яку ми робили раніше) додай код:
+
+energy = energy + 10;
+document.getElementById('score').innerText = energy;
+
+
+🏆 Челендж №4: «Супер-стрибок фотографії» (CSS Animation)
+Складність: ⭐⭐⭐⭐ (Просунутий)
+Завдання: Зробити так, щоб аватарка героя постійно трохи "літала" (плавно рухалася вгору-вниз).
+
+Що зробити: Додай цей складний код у CSS:
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+img {
+  animation: float 3s ease-in-out infinite; /* Запускаємо вічну анімацію */
+}
